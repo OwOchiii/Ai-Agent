@@ -1,7 +1,7 @@
 import os
 import subprocess
 import sys
-
+from google.genai import types
 
 def run_python_file(working_directory, file_path, args=None):
     try:
@@ -38,3 +38,18 @@ def run_python_file(working_directory, file_path, args=None):
         return result
     except Exception as e:
         return f"Error: {e}"
+
+run_python_file_schema = types.FunctionDeclaration(
+    name="run_python_file",
+    description="Executes a specified Python file relative to the working directory and returns its standard output and standard error",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="File path to the Python file to execute, relative to the working directory",
+            ),
+        },
+        required=["file_path"],
+    ),
+)
