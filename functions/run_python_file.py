@@ -39,6 +39,8 @@ def run_python_file(working_directory, file_path, args=None):
     except Exception as e:
         return f"Error: {e}"
 
+# functions/run_python_file.py
+
 run_python_file_schema = types.FunctionDeclaration(
     name="run_python_file",
     description="Executes a specified Python file relative to the working directory and returns its standard output and standard error",
@@ -49,7 +51,12 @@ run_python_file_schema = types.FunctionDeclaration(
                 type=types.Type.STRING,
                 description="File path to the Python file to execute, relative to the working directory",
             ),
+            "args": types.Schema(
+                type=types.Type.ARRAY,
+                items=types.Schema(type=types.Type.STRING),
+                description="Optional list of command-line arguments to pass to the script",
+            ),
         },
-        required=["file_path"],
+        required=["file_path"], # Do NOT require 'args' since it's optional
     ),
 )

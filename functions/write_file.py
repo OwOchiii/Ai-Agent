@@ -20,7 +20,7 @@ def write_file(working_directory, file_path, content):
     except Exception as exception:
         return f'Error: {exception}'
 
-write_file_schema =types.FunctionDeclaration(
+write_file_schema = types.FunctionDeclaration(
     name="write_file",
     description="Writes specified content to a file at a given path relative to the working directory, creating any necessary parent directories",
     parameters=types.Schema(
@@ -30,7 +30,11 @@ write_file_schema =types.FunctionDeclaration(
                 type=types.Type.STRING,
                 description="File path to write content to, relative to the working directory",
             ),
+            "content": types.Schema(
+                type=types.Type.STRING,
+                description="The string content to write into the file",
+            ),
         },
-        required=["file_path"],
+        required=["file_path", "content"], # Make sure content is required!
     ),
 )
